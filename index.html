@@ -1,0 +1,110 @@
+<!-- Lucas Callahan Final Capstone Project -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Storefront</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Header: store name + live cart count ===== -->
+  <header class="site-header">
+    <h1>Mini Storefront</h1>
+    <p class="cart-count">
+      Cart: <span id="cart-count" aria-live="polite">0</span> items
+    </p>
+  </header>
+
+  <main class="layout">
+
+    <!-- ===== Left column: controls + product grid ===== -->
+    <section class="catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Products</h2>
+
+      <!-- Filter / sort controls -->
+      <div class="controls">
+        <div class="control">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="all">All categories</option>
+            <!-- Product categories are rendered here by JavaScript (No manual input) -->
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="price-sort">Sort by price</label>
+          <select id="price-sort">
+            <option value="none">Default order</option>
+            <option value="low-high">Low to high</option>
+            <option value="high-low">High to low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Loading and error messages appear here -->
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+      <!-- Product cards are rendered here by JavaScript (No manual input) -->
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- ===== Right column: cart + checkout ===== -->
+    <aside class="sidebar">
+
+      <!-- Cart summary -->
+      <section class="cart" aria-labelledby="cart-heading">
+        <h2 id="cart-heading">Your Cart</h2>
+
+        <p id="empty-cart-message" class="empty-cart-message">Your cart is empty.</p>
+
+        <!-- Added by JavaScript -->
+        <ul id="cart-items" class="cart-items"></ul>
+
+        <p class="cart-total">
+          Total: <strong id="cart-total">$0.00</strong>
+        </p>
+      </section>
+
+      <!-- Checkout form -->
+      <section class="checkout" aria-labelledby="checkout-heading">
+        <h2 id="checkout-heading">Checkout</h2>
+
+        <!-- novalidate for JS to render validation messages -->
+        <form id="checkout-form" novalidate>
+
+          <div class="form-field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+
+          <div class="form-field">
+            <label for="address">Shipping address</label>
+            <textarea id="address" name="address" rows="3" required autocomplete="street-address"></textarea>
+          </div>
+
+          <!-- Validation error messages -->
+          <p id="form-error" class="form-error" role="alert"></p>
+
+          <button type="submit" id="checkout-button" disabled>Place Order</button>
+        </form>
+
+        <!-- Order confirmation -->
+        <p id="confirmation-message" class="confirmation-message" role="status" aria-live="polite"></p>
+      </section>
+
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Lucas Callahan.</p>
+  </footer>
+
+</body>
+</html>
