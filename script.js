@@ -1,5 +1,4 @@
-// Your Name — Final (Capstone) Lab Project
-
+// Lucas Callahan - ITMD 411 Capstone Project
 /* ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    1. DATA & SETTINGS
    vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv */
@@ -344,6 +343,21 @@ cartItemsList.addEventListener("click", function (event) {
     cart.add(product);
   }
   updateCartUI();
+});
+
+// Header cart button: jump straight to the cart (handy on phones, where the cart is far down)
+document.getElementById("cart-toggle").addEventListener("click", function () {
+  const cartPanel = document.getElementById("cart-panel");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  cartPanel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  cartPanel.focus({ preventScroll: true }); // moves keyboard/screen-reader focus to the cart too
+
+  // Flash the cart so the click is visible even when the cart is already on screen (desktop)
+  cartPanel.classList.remove("cart-flash");
+  void cartPanel.offsetWidth; // restart the animation if clicked twice in a row
+  cartPanel.classList.add("cart-flash");
+  setTimeout(function () { cartPanel.classList.remove("cart-flash"); }, 1000);
 });
 
 // Filter and sort re-render from the data already in memory (no re-fetch)

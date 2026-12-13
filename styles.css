@@ -39,12 +39,16 @@ h1, h2, h3 {
 
 /* ===== Header / footer ===== */
 .site-header {
+  position: sticky; /* stays pinned to the top while the page scrolls */
+  top: 0;
+  z-index: 100;     /* keeps it above product cards (which lift on hover) */
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.5rem;
+  padding: 0.75rem 1.5rem;
   background: var(--color-primary);
   color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .site-header h1 {
@@ -52,9 +56,45 @@ h1, h2, h3 {
   font-size: 1.5rem;
 }
 
-.cart-count {
-  margin: 0;
-  font-weight: 600;
+/* The cart count is a real button: tap it to jump down to the cart */
+.cart-toggle {
+  color: var(--color-primary);
+  background: #fff;
+  font-weight: 700;
+}
+
+.cart-toggle:hover:not(:disabled) {
+  color: var(--color-primary-dark);
+  background: #e8eefc;
+}
+
+.cart-toggle:focus-visible {
+  outline-color: #fff; /* the default blue ring would vanish on the blue header */
+}
+
+/* When scrolled to, leave room so the sticky header doesn't cover the cart */
+#cart-panel {
+  scroll-margin-top: 5rem;
+}
+
+#cart-panel:focus {
+  outline: none;
+}
+
+/* Brief highlight so the click is visible even when the cart is already on screen (desktop) */
+@keyframes cart-flash {
+  from { box-shadow: 0 0 0 4px rgba(36, 89, 211, 0.5); }
+  to   { box-shadow: 0 0 0 4px rgba(36, 89, 211, 0); }
+}
+
+#cart-panel.cart-flash .cart {
+  animation: cart-flash 1s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cart-panel.cart-flash .cart {
+    animation: none;
+  }
 }
 
 .site-footer {
