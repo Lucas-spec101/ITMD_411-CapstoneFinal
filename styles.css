@@ -346,6 +346,15 @@ button:disabled {
   padding: 0.25rem 0;
 }
 
+.cart-item-controls .remove-item {
+  margin-left: 0.25rem;
+  background: var(--color-muted);
+}
+
+.cart-item-controls .remove-item:hover:not(:disabled) {
+  background: var(--color-error);
+}
+
 .cart-item-subtotal {
   font-weight: 600;
 }

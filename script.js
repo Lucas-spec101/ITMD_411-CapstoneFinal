@@ -220,7 +220,7 @@ function renderProducts(list) {
 const cart = {
   items: [], // each item: { id, name, price, quantity }
 
-  add: function (product) {
+  addItem: function (product) {
     if (!product || !product.inStock) return; // never add out-of-stock items
 
     const existing = this.items.find(function (item) { return item.id === product.id; });
@@ -236,7 +236,7 @@ const cart = {
     }
   },
 
-  decrease: function (id) {
+  decreaseItem: function (id) {
     const item = this.items.find(function (i) { return i.id === id; });
     if (!item) return;
 
@@ -247,6 +247,11 @@ const cart = {
     }
   },
 
+  // Remove an item completely, no matter how many of it are in the cart
+  removeItem: function (id) {
+    this.items = this.items.filter(function (i) { return i.id !== id; });
+  },
+
   getTotal: function () {
     const total = this.items.reduce(function (sum, item) {
       return sum + item.price * item.quantity;
@@ -254,7 +259,7 @@ const cart = {
     return roundMoney(total);
   },
 
-  getCount: function () {
+  getItemCount: function () {
     return this.items.reduce(function (sum, item) { return sum + item.quantity; }, 0);
   },
 
@@ -264,6 +269,11 @@ const cart = {
 
   clear: function () {
     this.items = [];
+  },
+
+  // Redraw the cart panel, total, header count, and checkout button from `items`
+  render: function () {
+    updateCartUI();
   },
 };
 
@@ -291,6 +301,14 @@ function createCartRow(item) {
   plus.dataset.action = "increase";
   plus.setAttribute("aria-label", "Increase quantity of " + item.name);
 
+  const remove = createEl("button", "remove-item", "×");
+  remove.type = "button";
+  remove.dataset.id = item.id;
+  remove.dataset.action = "remove";
+  remove.setAttribute("aria-label", "Remove " + item.name + " from cart");
+
+  controls.append(minus, qty, plus, remove);
+
   controls.append(minus, qty, plus);
   row.appendChild(controls);
 
@@ -309,7 +327,7 @@ function updateCartUI() {
 
   emptyCartMessage.hidden = !cart.isEmpty();
   cartTotalEl.textContent = formatPrice(cart.getTotal());
-  cartCountEl.textContent = cart.getCount();
+  cartCountEl.textContent = cart.getItemCount();
   checkoutButton.disabled = cart.isEmpty();
 }
 
@@ -325,7 +343,7 @@ productGrid.addEventListener("click", function (event) {
   const id = Number(button.dataset.id);
   const product = products.find(function (p) { return p.id === id; });
 
-  cart.add(product);
+  cart.addItem(product);
   confirmationMessage.textContent = ""; // starting a new order clears the old confirmation
   updateCartUI();
 });
@@ -337,10 +355,12 @@ cartItemsList.addEventListener("click", function (event) {
 
   const id = Number(button.dataset.id);
   if (button.dataset.action === "decrease") {
-    cart.decrease(id);
+    cart.decreaseItem(id);
   } else if (button.dataset.action === "increase") {
     const product = products.find(function (p) { return p.id === id; });
-    cart.add(product);
+    cart.addItem(product);
+  } else if (button.dataset.action === "remove") {
+    cart.removeItem(id);
   }
   updateCartUI();
 });
@@ -401,7 +421,7 @@ checkoutForm.addEventListener("submit", function (event) {
   }
 
   // Valid: capture the order summary BEFORE clearing the cart
-  const count = cart.getCount();
+  const count = cart.getItemCount();
   const total = cart.getTotal();
 
   formError.textContent = "";
